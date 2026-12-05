@@ -28,11 +28,20 @@ env:
 
 jobs:
   validate:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Validate script on system Bash
+        run: |
+          /bin/bash --version
+          /bin/bash -n switchScript.sh
+          python3 -m unittest discover -s tests -v
+
+  validate-macos:
+    if: github.event_name != 'schedule'
+    runs-on: macos-latest
     timeout-minutes: 10
     steps:
       - name: Checkout
