@@ -278,3 +278,7 @@ shasum -a 256 -c SwitchSD.zip.sha256
 ![整合包界面截图](https://raw.githubusercontent.com/huangqian8/SwitchPlugins/main/screenshot/screenshot.png)
 
 </details>
+
+## License
+
+本项目采用 [MIT License](LICENSE) 开源。
